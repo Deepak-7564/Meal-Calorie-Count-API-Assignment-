@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+ENV/
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tests and tooling (not needed in final image)
+tests/
+.tools/
+
+# Git
+.git/
+.gitignore
+
+# Local env and databases
+.env
+.env.*
+app.db
+*.sqlite3
+
+# Docs and large assets
+Docx/

@@ -1,0 +1,107 @@
+<!-- Minimal demo page for quick manual testing -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meal Calorie Count</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial; margin: 24px; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 20px; max-width: 720px; }
+      label { display: block; margin: 8px 0 4px; font-weight: 600; }
+      input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+      button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111827; color: #fff; cursor: pointer; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .muted { color: #6b7280; }
+      .success { color: #065f46; }
+      .error { color: #991b1b; }
+      pre { background: #f9fafb; padding: 12px; border-radius: 8px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Meal Calorie Count</h1>
+    <p class="muted">Register or login to request calorie data from the protected endpoint.</p>
+
+    <div class="card">
+      <h2>Register</h2>
+      <div class="row">
+        <div>
+          <label>First name</label>
+          <input id="regFirst" />
+        </div>
+        <div>
+          <label>Last name</label>
+          <input id="regLast" />
+        </div>
+      </div>
+      <label>Email</label>
+      <input id="regEmail" />
+      <label>Password</label>
+      <input id="regPass" type="password" />
+      <div style="margin-top:12px"><button onclick="registerUser()">Register</button></div>
+      <div id="regMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Login</h2>
+      <label>Email</label>
+      <input id="loginEmail" />
+      <label>Password</label>
+      <input id="loginPass" type="password" />
+      <div style="margin-top:12px"><button onclick="loginUser()">Login</button></div>
+      <div id="loginMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Get Calories</h2>
+      <label>Dish name</label>
+      <input id="dishName" placeholder="chicken biryani" />
+      <label>Servings</label>
+      <input id="servings" type="number" value="1" />
+      <div style="margin-top:12px"><button onclick="getCalories()">Submit</button></div>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      let token = ''
+
+      function base(url) { return url }
+
+      async function registerUser() {
+        const body = {
+          firstName: document.getElementById('regFirst').value,
+          lastName: document.getElementById('regLast').value,
+          email: document.getElementById('regEmail').value,
+          password: document.getElementById('regPass').value,
+        }
+        const r = await fetch(base('/auth/register'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        const t = document.getElementById('regMsg')
+        if (r.ok) { t.className='success'; t.textContent = 'Registered.' }
+        else { const e = await r.json(); t.className='error'; t.textContent = e.detail || 'Error' }
+      }
+
+      async function loginUser() {
+        const body = { email: document.getElementById('loginEmail').value, password: document.getElementById('loginPass').value }
+        const r = await fetch(base('/auth/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        const t = document.getElementById('loginMsg')
+        if (r.ok) { const j = await r.json(); token = j.accessToken; t.className='success'; t.textContent = 'Logged in.' }
+        else { const e = await r.json(); t.className='error'; t.textContent = e.detail || 'Error' }
+      }
+
+      async function getCalories() {
+        const body = { dishName: document.getElementById('dishName').value, servings: Number(document.getElementById('servings').value) }
+        const r = await fetch(base('/get-calories'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(body) })
+        const t = document.getElementById('result')
+        const j = await r.json().catch(() => ({}))
+        t.innerHTML = ''
+        if (r.ok) {
+          t.innerHTML = `<div class='success'>Calories fetched successfully.</div><pre>${JSON.stringify(j, null, 2)}</pre>`
+        } else {
+          t.innerHTML = `<div class='error'>${j.detail || 'Error'}</div>`
+        }
+      }
+    </script>
+  </body>
+  </html>
+
+

@@ -1,0 +1,74 @@
+#Python basics
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+
+# Bytecode cache folders
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging / build
+build/
+dist/
+site/
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs
+*.log
+
+# SQLite / local data
+app.db
+*.sqlite3
+
+# Environment / secrets
+.env
+.env.*
+!env.example
+
+# VS Code / IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Docker artifacts
+*.tar
+
+# Node (if front-end added later)
+node_modules/
+
+# Test output
+junit.xml
+pytest-report.html
+
+# Doc assets / large local files not needed in repo
+Docx/
+
+# Coverage caches
+.cache/
+
+# Python profiling
+*.prof
+*.pstats
+
+# Misc
+*.bak
+*.swp
